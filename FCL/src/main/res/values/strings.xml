@@ -1179,6 +1179,8 @@
     <string name="update_changelog_not_found">Update notes are not available for this version.</string>
     <string name="settings_launcher_download">Download</string>
     <string name="settings_launcher_download_threads">Threads</string>
+    <string name="settings_launcher_skip_music">Skip music downloads</string>
+    <string name="settings_launcher_skip_music_desc">Do not download music and music disc audio when installing or launching a game. Game sound effects are still downloaded.</string>
     <string name="settings_launcher_download_threads_desc">Set the number of concurrent download threads.</string>
     <string name="settings_launcher_download_threads_auto">Automatically Determine</string>
     <string name="settings_launcher_download_source">Download Source</string>
