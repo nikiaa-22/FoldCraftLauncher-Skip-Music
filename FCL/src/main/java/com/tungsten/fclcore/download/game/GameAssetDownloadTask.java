@@ -18,6 +18,8 @@
 package com.tungsten.fclcore.download.game;
 
 import com.google.gson.JsonParseException;
+import android.content.Context;
+import com.tungsten.fcl.FCLApp;
 import com.tungsten.fclcore.download.AbstractDependencyManager;
 import com.tungsten.fclcore.game.AssetIndex;
 import com.tungsten.fclcore.game.AssetIndexInfo;
@@ -37,6 +39,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 public final class GameAssetDownloadTask extends Task<Void> {
@@ -85,10 +88,20 @@ public final class GameAssetDownloadTask extends Task<Void> {
             throw new GameAssetIndexDownloadTask.GameAssetIndexMalformedException();
         }
 
+        boolean skipMusic = FCLApp.getAppContext()
+                .getSharedPreferences("launcher", Context.MODE_PRIVATE)
+                .getBoolean("skipMusicAssets", false);
+
         int progress = 0;
-        for (AssetObject assetObject : index.getObjects().values()) {
+        for (Map.Entry<String, AssetObject> entry : index.getObjects().entrySet()) {
             if (isCancelled())
                 throw new InterruptedException();
+
+            AssetObject assetObject = entry.getValue();
+            if (skipMusic && isMusicAsset(entry.getKey())) {
+                updateProgress(++progress, index.getObjects().size());
+                continue;
+            }
 
             Path file = dependencyManager.getGameRepository().getAssetObject(version.getId(), assetIndexInfo.getId(), assetObject);
             boolean download = !Files.isRegularFile(file);
@@ -119,6 +132,10 @@ public final class GameAssetDownloadTask extends Task<Void> {
             getProperties().put("total", dependencies.size());
             notifyPropertiesChanged();
         }
+    }
+
+    private static boolean isMusicAsset(String name) {
+        return name.startsWith("minecraft/sounds/music/") || name.startsWith("minecraft/sounds/records/");
     }
 
     public static final boolean DOWNLOAD_INDEX_FORCIBLY = true;
