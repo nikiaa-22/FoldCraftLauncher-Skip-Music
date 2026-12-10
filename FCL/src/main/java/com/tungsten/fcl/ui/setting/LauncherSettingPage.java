@@ -432,6 +432,9 @@ public class LauncherSettingPage extends FCLPage implements LauncherSettingAdapt
             case SWITCH_DISABLE_FULLSCREEN_INPUT:
                 sharedPreferences.edit().putBoolean("disableFullscreenInput", checked).apply();
                 break;
+            case SWITCH_SKIP_MUSIC_ASSETS:
+                sharedPreferences.edit().putBoolean("skipMusicAssets", checked).apply();
+                break;
             case SWITCH_ALLOW_SCREENSHOTS:
                 sharedPreferences.edit().putBoolean("allowScreenshots", checked).apply();
                 break;
