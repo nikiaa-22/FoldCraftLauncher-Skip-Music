@@ -66,6 +66,7 @@ enum class LauncherSettingTag {
     SWITCH_CLOSE_SKIN_MODEL,
     SWITCH_DISABLE_FULLSCREEN_INPUT,
     SWITCH_ALLOW_SCREENSHOTS,
+    SWITCH_SKIP_MUSIC_ASSETS,
 
     // Spinner 行
     SPINNER_LANGUAGE,
@@ -357,6 +358,13 @@ class LauncherSettingAdapter(
                 downloadSourceList,
                 getSourcePosition(config.fileDownloadSource),
                 LauncherSettingTag.SPINNER_FILE_DOWNLOAD_SOURCE,
+                group = SettingGroup.Download
+            ),
+            Row.SwitchRow(
+                R.string.settings_launcher_skip_music,
+                { prefs.getBoolean("skipMusicAssets", false) },
+                LauncherSettingTag.SWITCH_SKIP_MUSIC_ASSETS,
+                R.string.settings_launcher_skip_music_desc,
                 group = SettingGroup.Download
             ),
             Row.ThreadsRow(
