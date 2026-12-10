@@ -1057,6 +1057,8 @@
     <string name="update_changelog_not_found">暂无当前版本的更新内容</string>
     <string name="settings_launcher_download">下载</string>
     <string name="settings_launcher_download_threads">并发数</string>
+    <string name="settings_launcher_skip_music">跳过音乐下载</string>
+    <string name="settings_launcher_skip_music_desc">安装或启动游戏时不下载背景音乐和唱片音频，其他音效仍会下载。</string>
     <string name="settings_launcher_download_threads_desc">设置下载并发线程数</string>
     <string name="settings_launcher_download_threads_auto">自动选择并发数</string>
     <string name="settings_launcher_download_source">下载源</string>
